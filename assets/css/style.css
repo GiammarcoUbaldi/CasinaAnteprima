@@ -1,0 +1,381 @@
+/* Palette "Mattone e fronde": cambia qui colori e font di tutto il sito */
+:root {
+    --panna: #f8f2e7;
+    --travertino: #e6d5b8;
+    --mattone: #9e4428;
+    --mattone-scuro: #7f351e;
+    --fronda: #2f4430;
+    --legno: #2b241d;
+    --crema-logo: #f7e9ce;
+    --font-title: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--panna);
+    color: var(--legno);
+    font: 1.0625rem/1.65 var(--font-text);
+}
+main { flex: 1; }
+h1, h2 { font-family: var(--font-title); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.5rem); margin: 0 0 .75rem; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 2rem 0 .5rem; }
+a { color: var(--mattone); }
+img { display: block; max-width: 100%; height: auto; }
+a:focus-visible { outline: 3px solid #e3b25c; outline-offset: 3px; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--panna); padding: .5rem 1rem; }
+
+.wrap { width: 100%; max-width: 68rem; margin: 0 auto; padding-inline: 1.25rem; }
+.narrow { max-width: 46rem; }
+.wrap .narrow { margin: 0 auto; }
+
+.header { background: var(--fronda); }
+.header-nav { display: flex; align-items: center; justify-content: center; gap: .25rem clamp(1.5rem, 5vw, 4rem); padding-block: .75rem; }
+.header-nav a { color: var(--crema-logo); text-decoration: none; }
+.header-nav a:not(.logo) { flex: 1 1 0; text-align: center; padding: .4rem 0; font: 1.05rem var(--font-title); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.header-nav a[aria-current="page"], .header-nav a:not(.logo):hover { text-decoration: underline; text-underline-offset: .5em; }
+.logo { flex: none; }
+.logo img { width: 8.5rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Apertura: 3 foto in loop, 3 secondi ciascuna, con ingrandimento */
+.hero { position: relative; display: grid; place-items: center; height: min(82vh, 46rem); min-height: 24rem; overflow: hidden; background: #141b12; }
+.slides, .slides img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slides img { object-fit: cover; opacity: 0; animation: slide-fade 9s linear infinite, slide-zoom 9s linear infinite; }
+.slides img:nth-child(2) { animation-delay: 3s; }
+.slides img:nth-child(3) { animation-delay: 6s; }
+.slides::after { content: ""; position: absolute; inset: 0; background: rgb(10 14 8 / .45); }
+@keyframes slide-fade { 0% { opacity: 0; } 8%, 33.33% { opacity: 1; } 41.33%, 100% { opacity: 0; } }
+@keyframes slide-zoom { 0% { transform: scale(1); } 41.33% { transform: scale(1.14); } 100% { transform: scale(1.14); } }
+.hero-logo { position: relative; width: min(70%, 28rem); }
+.pause { position: absolute; right: 1rem; bottom: 1rem; padding: .35rem .8rem; border: 1px solid rgb(247 233 206 / .5); border-radius: 2rem; background: rgb(10 14 8 / .5); color: var(--crema-logo); font: .8rem var(--font-text); cursor: pointer; }
+.paused .slides img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    .slides img { animation: none; }
+    .slides img:first-child { opacity: 1; }
+    .pause { display: none; }
+}
+
+/* I tre riquadri con cornice */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: .75rem; background: #17120d; }
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; overflow: hidden; color: #fff8ec; text-align: center; text-decoration: none; isolation: isolate; }
+.tile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.45) saturate(.85); transition: transform .8s ease, filter .8s ease; z-index: -1; }
+.tile-frame { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgb(247 233 206 / .45); stroke-width: 1.5; transition: stroke .4s; }
+.tile-frame path { vector-effect: non-scaling-stroke; }
+.tile-frame path:first-child { stroke-width: 4; opacity: .55; }
+.tile-text { position: relative; display: grid; gap: .75rem; padding: 0 12%; }
+.tile-title { font: 400 clamp(1.5rem, 3.4vw, 3rem)/1.1 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
+.tile-subtitle { color: #eba978; font-size: clamp(.68rem, 1.1vw, .85rem); letter-spacing: .28em; text-transform: uppercase; }
+.spark { position: absolute; color: var(--crema-logo); }
+.spark-a { top: 22%; left: 15%; font-size: 1.1rem; }
+.spark-b { bottom: 20%; right: 15%; font-size: .85rem; }
+.tile:hover .tile-photo, .tile:focus-visible .tile-photo { transform: scale(1.08); filter: brightness(.6); }
+.tile:hover .tile-frame, .tile:focus-visible .tile-frame { stroke: var(--crema-logo); }
+.tile:focus-visible { outline-offset: -3px; }
+
+.section { padding: 2.5rem 0 3.5rem; }
+.section-green { background: var(--fronda); color: var(--crema-logo); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem 3rem; align-items: center; }
+.split img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .5rem; }
+
+.page { padding-block: 2.5rem 3.5rem; }
+.page + .page { padding-top: 0; }
+.lead { font-size: 1.2rem; margin-top: 0; }
+.wide { width: 100%; max-height: 34rem; object-fit: cover; border-radius: .5rem; margin-block: 1.5rem; }
+figure { margin: 1.5rem 0; }
+figure img { width: 100%; border-radius: .5rem; }
+figcaption { font-size: .9rem; opacity: .75; margin-top: .4rem; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.button {
+    display: inline-block;
+    padding: .7rem 1.35rem;
+    border: 2px solid var(--mattone);
+    border-radius: .4rem;
+    background: var(--mattone);
+    color: #fff8ec;
+    text-decoration: none;
+}
+.button:hover { background: var(--mattone-scuro); border-color: var(--mattone-scuro); }
+.button-outline { background: transparent; color: var(--mattone); }
+.button-outline:hover { color: #fff8ec; }
+.button-light { background: var(--travertino); border-color: var(--travertino); color: var(--legno); }
+.button-light:hover { background: var(--crema-logo); border-color: var(--crema-logo); }
+
+.menu { list-style: none; padding: 0; }
+.menu li { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--travertino); }
+.menu p { margin: 0; opacity: .8; }
+.menu span { white-space: nowrap; color: var(--mattone); }
+
+.footer { background: var(--legno); color: var(--travertino); text-align: center; font-size: .95rem; padding: 2rem 0; }
+.footer img { width: 9rem; margin: 0 auto; }
+.footer a { color: var(--crema-logo); }
+
+/* Banner "Oggi" */
+.today { padding: .75rem; background: var(--mattone); color: #fff8ec; }
+.today-frame { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding: 1.35rem .75rem; border: 1px solid rgb(247 233 206 / .6); outline: 1px solid rgb(247 233 206 / .28); outline-offset: -6px; }
+.today-item { position: relative; display: grid; justify-items: center; gap: .15rem; margin: 0; padding-inline: .75rem; text-align: center; }
+.today-action { position: relative; align-self: stretch; display: grid; place-content: center; justify-items: center; }
+.today-date { color: #f7dcb5; font-size: .8rem; }
+.today-item + .today-item::before, .today-action::before { content: "✦"; position: absolute; top: 1.45rem; left: 0; transform: translate(-50%, -50%); color: #f3d3a8; font-size: .7rem; }
+.today-label { color: #f7dcb5; font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; }
+.today-value { color: var(--crema-logo); font: italic 1.3rem/1.3 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); }
+a.today-value { text-decoration: underline; text-decoration-color: rgb(247 233 206 / .55); text-underline-offset: .3em; }
+.status { display: flex; align-items: center; gap: .55rem; }
+.status::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: #e2c4ad; }
+.status.is-open::before { background: #8fe39b; box-shadow: 0 0 0 3px rgb(143 227 155 / .3); }
+.today-more { padding: .65rem 1.4rem; border: 1px solid var(--crema-logo); color: var(--crema-logo); font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s; }
+.today-more:hover, .today-more:focus-visible { background: var(--crema-logo); color: var(--mattone); }
+
+/* Qualità dei prodotti */
+.craft { padding: 4rem 0; }
+.eyebrow { margin: 0; color: var(--mattone); font-size: .8rem; letter-spacing: .28em; text-transform: uppercase; }
+.craft h2, .cellar h2 { margin-top: .5rem; }
+.craft-intro { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 3rem; }
+.arch { width: 100%; object-fit: cover; border-radius: 999px 999px .4rem .4rem; outline: 1px solid var(--mattone); outline-offset: .5rem; }
+.craft-intro .arch { aspect-ratio: 5 / 5.5; object-position: 45% center; }
+.dishes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 4rem 0 0; padding: 0; list-style: none; text-align: center; }
+.dishes .arch { aspect-ratio: 3 / 4; transition: transform .4s; }
+.dishes li:nth-child(even) { transform: translateY(2rem); }
+.dishes li:hover .arch { transform: translateY(-.4rem); }
+.dishes h3 { margin: 1.25rem 0 .25rem; font: 600 1.25rem/1.25 var(--font-title); }
+.dishes p { margin: 0; font-size: .95rem; }
+
+.cellar { position: relative; isolation: isolate; padding: 5rem 0; background: var(--legno); color: #fff8ec; text-align: center; }
+.cellar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.35); z-index: -1; }
+.cellar .eyebrow { color: #eba978; }
+
+.table-scroll { overflow-x: auto; }
+.hours { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.hours th, .hours td { padding: .6rem .5rem; border-bottom: 1px solid var(--travertino); text-align: left; white-space: nowrap; }
+.hours .is-today { background: var(--travertino); }
+
+@media (max-width: 64rem) {
+    .dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 48rem) {
+    .header-nav { flex-wrap: wrap; column-gap: min(3.5vw, .9rem); padding-inline: .5rem; }
+    .logo { order: -1; flex-basis: 100%; display: flex; justify-content: center; }
+    .logo img { width: 7rem; }
+    .header-nav a:not(.logo) { flex: 0 0 auto; font-size: min(3.2vw, .8rem); letter-spacing: .03em; }
+    .hero { height: 70vh; }
+    .tiles { grid-template-columns: 1fr; }
+    .tile { aspect-ratio: 4 / 3; }
+    .tile-title { font-size: 2.1rem; }
+    .craft-intro { grid-template-columns: 1fr; }
+    .dishes { gap: 1.75rem 1.25rem; }
+    .dishes li:nth-child(even) { transform: none; }
+}
+
+@media (max-width: 40rem) {
+    .hours { font-size: .72rem; }
+    .hours th, .hours td { padding: .5rem .2rem; white-space: normal; }
+}
+
+@media (max-width: 56rem) {
+    .today-frame { grid-template-columns: 1fr 1fr; gap: 1.25rem 0; padding: 1.5rem .75rem; }
+    .today-item { padding-inline: .35rem; }
+    .today-item + .today-item::before, .today-action::before { display: none; }
+    .today-item:first-child, .today-event, .today-action { grid-column: 1 / -1; }
+    .today-value { font-size: 1.15rem; }
+}
+
+/* Pagina La Cucina */
+.page-hero { position: relative; display: grid; place-items: center; min-height: min(80vh, 44rem); padding: 2rem 1rem; overflow: hidden; background: #17120d; color: #fff8ec; text-align: center; isolation: isolate; }
+.page-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.38) saturate(.85); z-index: -1; animation: hero-in 6s ease-out both; }
+@keyframes hero-in { from { transform: scale(1.12); } to { transform: scale(1); } }
+.casina { position: relative; container-type: inline-size; }
+.casina-drawing { display: block; width: 100%; height: auto; }
+.casina h1 { font: 400 6cqw/1.05 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); letter-spacing: .05em; text-transform: uppercase; }
+.casina p { margin: 0; color: #eba978; font-size: max(.65rem, 1.5cqw); line-height: 1.8; letter-spacing: .24em; text-transform: uppercase; }
+/* facciata larga: tutto il testo al centro della parete */
+.casina-facciata { width: min(100%, 72rem, 129vh); }
+.casina-facciata .casina-text { position: absolute; left: 5%; top: 33%; width: 90%; height: 40%; display: grid; place-content: center; justify-items: center; }
+.casina-facciata h1 { margin: 1cqw 0 2cqw; font-size: 7cqw; }
+/* pergola con la vite: il testo sta sotto le foglie, tra i due pali */
+.casina-pergola { width: min(100%, 68rem, 165vh); }
+.casina-pergola .casina-text { position: absolute; left: 17%; top: 42%; width: 64%; height: 56%; display: grid; place-content: center; justify-items: center; }
+.casina-pergola .spark-inline { display: none; }
+.casina-pergola h1 { margin: 0 0 1.5cqw; font-size: 8cqw; }
+/* con il timpano: titolo nella torretta, sottotitolo sulla parete sopra il balcone */
+.casina-timpano { width: min(100%, 64rem, 98vh); }
+.casina-timpano .spark-inline { display: none; }
+.casina-timpano h1, .casina-timpano p { position: absolute; display: grid; place-content: center; margin: 0; }
+.casina-timpano h1 { left: 35%; top: 10%; width: 30%; height: 19%; font-size: 5.4cqw; }
+.casina-timpano p { left: 8%; top: 36%; width: 84%; height: 18%; font-size: max(.65rem, 1.75cqw); }
+.casina h1, .casina p { text-shadow: 0 1px .6rem rgb(0 0 0 / .8); }
+
+/* introduzione: foto, frase, foto */
+.wrap-wide { width: 100%; max-width: 80rem; margin: 0 auto; padding-inline: 1.5rem; }
+.intro { display: grid; grid-template-columns: 1fr 1.5fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: 3.5rem; text-align: center; }
+.intro .arch { aspect-ratio: 3 / 4; }
+.intro .button { margin-top: .75rem; }
+.ornament { margin: 0 0 .75rem; color: var(--mattone); }
+.manifesto-text { margin: 0; font: italic clamp(1.6rem, 3.2vw, 2.4rem)/1.35 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); text-wrap: balance; }
+
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 2rem 1rem; background: var(--fronda); color: var(--crema-logo); list-style: none; text-align: center; }
+.pillars li { padding: .5rem 1rem; }
+.pillars li + li { border-left: 1px solid rgb(247 233 206 / .3); }
+.pillars span { color: #eba978; }
+.pillars h2 { margin: .5rem 0 .25rem; font: 400 1.25rem/1.3 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); letter-spacing: .16em; text-transform: uppercase; }
+.pillars p { margin: 0; font-size: .95rem; opacity: .85; }
+
+.switch { display: flex; justify-content: center; align-items: center; gap: clamp(1rem, 5vw, 2.5rem); padding: 2rem 1rem; }
+.switch[hidden] { display: none; }
+.switch > span { color: var(--mattone); }
+.switch button { min-width: clamp(8rem, 30vw, 13rem); padding: .75rem .5rem; border: 0; border-bottom: 3px double transparent; background: none; color: inherit; font: 400 clamp(1.25rem, 4.5vw, 2rem)/1.2 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); letter-spacing: .12em; text-transform: uppercase; opacity: .55; cursor: pointer; }
+.switch button:hover { opacity: 1; }
+.switch button[aria-selected="true"] { border-bottom-color: var(--mattone); color: var(--mattone); opacity: 1; }
+
+.carta-band { display: flex; justify-content: center; gap: 2.5rem; padding: 3.5rem 1.5rem; background: var(--mattone); }
+.carta-band[hidden] { display: none; }
+.carta-side { display: none; flex: 1 1 0; max-width: 19rem; flex-direction: column; justify-content: space-around; gap: 2rem; }
+.carta-side .arch { aspect-ratio: 3 / 4; outline-color: var(--crema-logo); }
+@media (min-width: 72rem) { .carta-side { display: flex; } }
+.carta-columns { columns: 2 17rem; column-gap: 2.5rem; }
+.carta-columns section { break-inside: avoid; }
+/* spazio interno invece del margine, così le due colonne partono alla stessa altezza */
+.carta .carta-columns h3 { margin-top: 0; padding-top: 1.5rem; }
+.carta { flex: 0 1 45rem; min-width: 0; align-self: center; margin: .75rem 0; padding: 3rem 2rem; background: var(--panna); border: 1px solid var(--mattone); outline: 1px solid var(--crema-logo); outline-offset: .6rem; box-shadow: inset 0 0 0 .5rem var(--panna), inset 0 0 0 calc(.5rem + 1px) var(--mattone); text-align: center; }
+.carta-logo { width: 7rem; margin: 0 auto; filter: brightness(0) saturate(100%); opacity: .8; }
+.carta h2 { font: 400 2.5rem/1.2 "Didot", "Bodoni 72", var(--font-title); text-transform: uppercase; letter-spacing: .12em; margin: 1rem 0; }
+.carta h3 { margin: 2rem 0 .75rem; color: var(--mattone); font: 600 .75rem var(--font-text); letter-spacing: .32em; text-transform: uppercase; }
+.carta h3::before, .carta h3::after { content: "✦"; margin-inline: .75rem; font-size: .6rem; }
+.carta ul { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.carta li { display: grid; }
+.carta-name { font: 1.3rem/1.35 var(--font-title); }
+.carta-description { font: italic .95rem var(--font-title); opacity: .8; }
+.carta-price { color: var(--mattone); }
+.carta-note { margin: 2.5rem 0 0; font-size: .8rem; }
+
+/* specialità: metà foto e metà testo, a tutta larghezza */
+.chapter { display: grid; grid-template-columns: 1fr 1fr; background: var(--travertino); }
+.chapter > img { width: 100%; height: 100%; min-height: 30rem; max-height: 36rem; object-fit: cover; }
+.chapter-text { align-self: center; justify-self: center; max-width: 32rem; padding: 3rem 2rem; text-align: center; }
+.chapter:nth-of-type(even) { background: var(--fronda); color: var(--crema-logo); }
+.chapter:nth-of-type(even) > img { order: 2; }
+.chapter:nth-of-type(even) .eyebrow, .chapter:nth-of-type(even) .chapter-number { color: #eba978; }
+.chapter h2 { margin-top: .5rem; font: 400 clamp(1.8rem, 3.2vw, 2.7rem)/1.2 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); }
+.chapter-number { display: block; color: var(--mattone); font: 400 clamp(3.5rem, 8vw, 6rem)/1 "Didot", "Bodoni 72", var(--font-title); }
+
+/* chiusura: due riquadri affiancati */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: .75rem; background: #17120d; }
+.duo section { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 28rem; padding: 3rem 1.5rem; overflow: hidden; color: #fff8ec; text-align: center; }
+.duo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.35); z-index: -1; }
+.duo .eyebrow { color: #eba978; }
+.duo h2 { margin-top: .5rem; }
+.duo p { max-width: 24rem; }
+
+@media (max-width: 48rem) {
+    .chapter, .duo { grid-template-columns: 1fr; }
+    .chapter > img { min-height: 0; aspect-ratio: 4 / 3; }
+    .chapter:nth-of-type(even) > img { order: 0; }
+    .duo section { min-height: 22rem; }
+    .intro { grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-block: 2.5rem; }
+    .intro-text { grid-column: 1 / -1; grid-row: 1; }
+    .pillars { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
+    .pillars li:nth-child(3) { border-left: 0; }
+    .pillars h2 { font-size: 1rem; letter-spacing: .08em; white-space: nowrap; }
+    .page-hero { min-height: 70vh; }
+    .casina .casina-text { position: static; display: grid; justify-items: center; width: auto; height: auto; padding-top: 1.5rem; }
+    .casina .spark-inline { display: inline; }
+    .casina h1, .casina p { position: static; width: auto; height: auto; }
+    .casina h1 { margin: .25rem 0 .75rem; font-size: clamp(2.4rem, 12vw, 4rem); }
+    .casina p { font-size: .7rem; }
+    /* sul telefono il titolo resta sotto le foglie, il sottotitolo scende */
+    .casina.casina-pergola .casina-text { display: contents; }
+    .casina.casina-pergola .spark-inline { display: none; }
+    .casina.casina-pergola h1 { position: absolute; left: 17%; top: 42%; width: 64%; height: 56%; display: grid; place-content: center; margin: 0; font-size: 11cqw; }
+    .casina.casina-pergola p { padding-top: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .page-hero-photo { animation: none; } }
+
+/* Pergola con la vite attorno alle date: il disegno fa da maschera, il colore si sceglie qui */
+.pergola { position: relative; width: 100%; max-width: 23rem; aspect-ratio: 1000 / 411; margin-inline: auto; color: var(--fronda); }
+.pergola::before { content: ""; position: absolute; inset: 0; background: currentColor; -webkit-mask: url("../img/pergola.png") center / contain no-repeat; mask: url("../img/pergola.png") center / contain no-repeat; }
+.pergola time { position: absolute; left: 17%; top: 40%; width: 64%; height: 60%; display: grid; place-content: center; justify-items: center; text-align: center; }
+.date-weekday, .date-month { font-size: .6rem; line-height: 1.4; letter-spacing: .22em; text-transform: uppercase; }
+.date-day { font: 400 clamp(2rem, 9vw, 2.8rem)/1 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); }
+
+/* Pagina Eventi */
+.spark-inline { color: var(--crema-logo); }
+
+.events-head { padding: 3.5rem 1.25rem 2.5rem; text-align: center; }
+.events-head h2 { margin: .5rem 0 0; }
+.event-card { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--travertino); text-align: center; }
+.event-card:nth-of-type(even) { background: var(--fronda); color: var(--crema-logo); }
+.event-card:nth-of-type(even) .event-photo { order: 2; }
+.event-photo { width: 100%; height: 100%; min-height: 34rem; max-height: 40rem; object-fit: cover; }
+.event-body { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; max-width: 30rem; padding: 3rem 1.5rem; }
+.event-body h3 { margin: 1.25rem 0 .25rem; font: 400 clamp(1.8rem, 3vw, 2.5rem)/1.2 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); }
+.event-body h3 a { color: inherit; text-decoration: none; }
+.event-body h3 a:hover { text-decoration: underline; }
+.event-body p { margin: 0 0 1rem; }
+.event-body .event-time { margin: 0 0 .75rem; color: var(--mattone); font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
+.event-card:nth-of-type(even) .event-time { color: #eba978; }
+.event-card:nth-of-type(even) .pergola { color: var(--crema-logo); }
+.event-card:nth-of-type(even) .button { background: var(--crema-logo); border-color: var(--crema-logo); color: var(--legno); }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; padding: 3rem 1.5rem; background: var(--mattone); color: #fff8ec; list-style: none; text-align: center; }
+.steps span { color: var(--crema-logo); font: 400 2.5rem/1 "Didot", "Bodoni 72", var(--font-title); }
+.steps h2 { margin: .5rem 0 .25rem; font-size: 1.3rem; }
+.steps p { max-width: 18rem; margin: 0 auto; font-size: .95rem; }
+
+/* Pagina del singolo evento */
+.event-hero { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(60vh, 32rem); padding: 3rem 1.25rem; overflow: hidden; background: #17120d; color: #fff8ec; text-align: center; }
+.event-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.4); z-index: -1; }
+.event-hero .eyebrow { color: #eba978; }
+.event-hero h1 { margin: .75rem 0 1.5rem; font: 400 clamp(2.4rem, 7vw, 4.5rem)/1.1 "Didot", "Bodoni 72", "Bodoni MT", var(--font-title); }
+.event-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; gap: 3rem; width: 100%; max-width: 68rem; margin: 0 auto; padding: 3.5rem 1.25rem; }
+.event-info { text-align: center; }
+.event-info ul { padding: 0; list-style: none; }
+.event-info li { padding: .6rem 0; border-bottom: 1px solid var(--travertino); }
+.event-lead { margin-top: 1.5rem; font: italic 1.35rem/1.45 var(--font-title); }
+.note { font-size: .85rem; opacity: .75; }
+
+.booking { padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--mattone); border-top: .5rem solid var(--mattone); background: #fffaf0; scroll-margin-top: 1rem; }
+.booking h2 { margin: 0 0 .25rem; text-align: center; }
+.booking .note { text-align: center; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
+.form p { margin: 0 0 1.1rem; }
+.field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.field-wide { grid-column: 1 / -1; text-align: left; }
+.field > label:not(.check) { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+.field small { letter-spacing: 0; text-transform: none; opacity: .7; }
+.form input:not([type="checkbox"]), .form select, .form textarea { width: 100%; min-height: 3rem; padding: .6rem .75rem; border: 1px solid #bfa97f; border-radius: .25rem; background: #fff; color: var(--legno); font: inherit; }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 3px solid #e3b25c; outline-offset: 1px; }
+.form [aria-invalid="true"] { border-color: #b3261e; }
+.field-error { color: #b3261e; font-size: .85rem; }
+.check { display: flex; align-items: flex-start; gap: .6rem; font-size: .95rem; }
+.check input { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .2rem; accent-color: var(--mattone); }
+.form .button { width: 100%; font: inherit; cursor: pointer; }
+.trap { position: absolute; left: -999rem; }
+.form-message { padding: 1.25rem; border: 1px solid var(--fronda); background: #eef2e6; text-align: center; }
+.form-message-error { border-color: #b3261e; background: #fbeae8; color: #8c1d18; }
+
+@media (max-width: 52rem) {
+    .event-card, .event-page, .steps { grid-template-columns: 1fr; }
+    .event-card:nth-of-type(even) .event-photo { order: 0; }
+    .event-photo { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 34rem) { .form { grid-template-columns: 1fr; } }
+
+/* Riepilogo della prenotazione */
+.event-page-single { grid-template-columns: minmax(0, 36rem); justify-content: center; text-align: center; }
+.booking h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+.summary { margin: 1.5rem 0; }
+.summary dt { margin-top: .75rem; color: var(--mattone); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+.summary dd { margin: .25rem 0 0; }
+.cancel { margin: 1.5rem 0; }
+.cancel summary { cursor: pointer; color: var(--mattone); text-decoration: underline; }
+.cancel form { margin-top: 1rem; }
+.cancel .button { font: inherit; cursor: pointer; }

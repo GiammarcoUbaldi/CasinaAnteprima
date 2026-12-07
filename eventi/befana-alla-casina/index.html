@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2F4430">
+    <title>La Befana alla Casina · Casina Don Venanzio</title>
+    <meta name="description" content="La casina nella Riserva del Bosco di Don Venanzio, a Pollutri: menu, eventi e contatti.">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+    <p style="margin:0;padding:.5rem 1rem;background:#7f351e;color:#fff8ec;text-align:center;font-size:.85rem">Anteprima di lavoro: eventi, orari e piatti sono esempi. Le prenotazioni non vengono inviate.</p>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <header class="header">
+        <nav class="wrap header-nav" aria-label="Principale">
+                        <a href="../../riserva/">La Riserva</a>            <a href="../../ristorante/">Ristorante</a>            <a class="logo" href="../../"><img src="../../assets/img/logo.png" alt="Casina Don Venanzio, home"></a>
+            <a href="../../eventi/" aria-current="page">Eventi</a>            <a href="../../contatti/">Contatti</a>        </nav>
+    </header>
+
+    <main id="contenuto">
+        <section class="event-hero">
+    <img src="../../assets/img/casina-terrazza.jpg" alt="">
+    <p class="eyebrow">mercoledì 6 gennaio · ore 12:30</p>
+    <h1>La Befana alla Casina</h1>
+    <a class="button button-light" href="#prenota">Prenota</a>
+</section>
+
+<div class="event-page">
+    <section class="event-info">
+        <div class="pergola">
+    <time datetime="2027-01-06">
+        <span class="date-weekday">mercoledì</span>
+        <span class="date-day">6</span>
+        <span class="date-month">gennaio</span>
+    </time>
+</div>
+        <p class="event-lead">Il pranzo che chiude le feste, con una sorpresa per i più piccoli.</p>
+        <h2>Il programma</h2>
+        <ul>
+                            <li>12:30 Pranzo</li>
+                            <li>15:00 Arriva la Befana</li>
+                            <li>16:00 Giochi per i bambini</li>
+                    </ul>
+        <p class="note">Evento di esempio</p>        <p><a href="../../eventi/">← Tutti gli eventi</a></p>
+    </section>
+
+    <section class="booking" id="prenota" aria-labelledby="titolo-prenota">
+        <h2 id="titolo-prenota">Prenota il tuo posto</h2>
+
+                    
+            <form class="form" method="get" action="#prenota">
+                <input type="hidden" name="evento" value="befana-alla-casina">
+                <p class="trap" aria-hidden="true">
+                    <label>Non compilare <input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label>
+                </p>
+
+                                    <p class="field">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome" value="" autocomplete="given-name" maxlength="80" required>
+                                            </p>
+                                    <p class="field">
+                        <label for="cognome">Cognome</label>
+                        <input type="text" id="cognome" name="cognome" value="" autocomplete="family-name" maxlength="80" required>
+                                            </p>
+                                    <p class="field">
+                        <label for="telefono">Telefono</label>
+                        <input type="tel" id="telefono" name="telefono" value="" autocomplete="tel" maxlength="40" required>
+                                            </p>
+                                    <p class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" value="" autocomplete="email" maxlength="160" required>
+                                            </p>
+                
+                <p class="field">
+                    <label for="persone">Persone</label>
+                    <input type="number" id="persone" name="persone" value="2" min="1" max="12" required>
+                                    </p>
+                <p class="field">
+                    <label for="orario">Orario</label>
+                    <select id="orario" name="orario" required>
+                                                    <option>12:30</option>
+                                                    <option>13:15</option>
+                                            </select>
+                                    </p>
+                <p class="field field-wide">
+                    <label for="note">Note <small>(facoltative: allergie, bambini, richieste)</small></label>
+                    <textarea id="note" name="note" rows="3" maxlength="500"></textarea>
+                                    </p>
+                <p class="field field-wide">
+                    <label class="check">
+                        <input type="checkbox" name="privacy" value="1" required>
+                        <span>Ho letto l'<a href="../../privacy/">informativa privacy</a> e acconsento al trattamento dei dati per la prenotazione.</span>
+                    </label>
+                                    </p>
+                <p class="field-wide"><button class="button" type="submit">Invia la richiesta</button></p>
+            </form>
+            </section>
+</div>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <img src="../../assets/img/logo.png" alt="" loading="lazy">
+            <p>C.da Crivella, Pollutri (CH)<br>Riserva Naturale Bosco di Don Venanzio</p>
+            <p><a href="../../contatti/">Contatti</a> · <a href="../../privacy/">Informativa privacy</a></p>
+        </div>
+    </footer>
+    <script src="../../assets/js/main.js" defer></script>
+    <script>document.querySelectorAll('.form').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); alert('Anteprima: la richiesta non viene inviata.'); }));</script>
+</body>
+</html>
